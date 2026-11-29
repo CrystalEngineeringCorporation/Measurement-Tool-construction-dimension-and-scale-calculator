@@ -26,8 +26,8 @@ export default defineConfig({
         description:
           'ถอดแบบประมาณราคา วัดขนาด พื้นที่ และปริมาณวัสดุจากแบบก่อสร้าง พร้อมส่งออก BOQ เป็น Excel/PDF',
         lang: 'th',
-        theme_color: '#0ea5e9',
-        background_color: '#0b1220',
+        theme_color: '#0f1010',
+        background_color: '#111212',
         display: 'standalone',
         // start_url and scope are left to the plugin so they follow `base` automatically.
         icons: [

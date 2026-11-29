@@ -26,9 +26,9 @@ export function Header() {
         />
         <div>
           <strong>
-            {/* จอแคบสลับไปใช้ชื่อย่อ ไม่งั้นชื่อเต็มเบียดช่องชื่อการวัดจนใช้ไม่ได้ */}
-            <span className="mt-header__name">Cost Estimation and Quantity Takeoff Services</span>
-            <span className="mt-header__name--short">Cost &amp; Takeoff</span>
+            {/* ป้ายเหล็กแบบหน้าแผนงานโครงการ — ชื่อบริษัทเป็นตัวหลัก ชื่อแอปย้ายไปบรรทัดล่าง */}
+            <span className="mt-header__name">Crystal</span>
+            <span className="mt-header__name--short">Crystal</span>
             <button
               type="button"
               className="mt-version"
@@ -38,7 +38,9 @@ export function Header() {
               v{__APP_VERSION__}
             </button>
           </strong>
-          <span>ถอดแบบประมาณราคา · วัดขนาดจากแบบก่อสร้าง</span>
+          <span>
+            Engineering Corporation Limited · <em>Cost Estimation &amp; Quantity Takeoff</em>
+          </span>
         </div>
       </div>
 
