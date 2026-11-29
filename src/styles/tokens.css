@@ -5,13 +5,15 @@
  */
 :root {
   --mt-font-sans:
-    'Sarabun', 'IBM Plex Sans Thai', 'Noto Sans Thai', 'Segoe UI', system-ui, -apple-system,
+    'IBM Plex Sans Thai', 'Sarabun', 'Noto Sans Thai', 'Segoe UI', system-ui, -apple-system,
     sans-serif;
-  --mt-font-mono: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, monospace;
+  --mt-font-disp: 'Big Shoulders Display', 'Kanit', sans-serif;
+  --mt-font-sign: 'Kanit', 'IBM Plex Sans Thai', sans-serif;
+  --mt-font-mono: 'JetBrains Mono', 'IBM Plex Sans Thai', 'Cascadia Mono', ui-monospace, monospace;
 
-  --mt-radius-sm: 6px;
-  --mt-radius-md: 10px;
-  --mt-radius-lg: 16px;
+  --mt-radius-sm: 0;
+  --mt-radius-md: 0;
+  --mt-radius-lg: 0;
 
   --mt-space-1: 4px;
   --mt-space-2: 8px;
@@ -30,57 +32,66 @@
   --mt-shadow-md: 0 8px 24px rgb(0 0 0 / 0.35);
   --mt-shadow-lg: 0 24px 60px rgb(0 0 0 / 0.45);
 
-  --mt-header-height: 56px;
+  --mt-header-height: 64px;
   --mt-toolbar-width: 168px;
   --mt-panel-width: 420px;
 
   --mt-transition: 140ms ease;
 }
 
-/* Dark is the default — drawings read best on a dark chrome. */
+/* Crystal "concrete · steel · brass" — matches the แผนงานโครงการ dashboard.
+   Dark = steel plate, light = cast concrete. One brass accent throughout. */
 :root,
 :root[data-theme='dark'] {
-  --mt-bg: #0b1220;
-  --mt-bg-elevated: #111c30;
-  --mt-bg-sunken: #070d18;
-  --mt-surface: #16233a;
-  --mt-surface-hover: #1e2f4c;
-  --mt-border: #24354f;
-  --mt-border-strong: #35507a;
+  --mt-bg: #111212;
+  --mt-bg-elevated: #181a1a;
+  --mt-bg-sunken: #0b0c0c;
+  --mt-surface: #1f2121;
+  --mt-surface-hover: #262828;
+  --mt-border: rgb(236 234 229 / 0.14);
+  --mt-border-strong: rgb(236 234 229 / 0.28);
 
-  --mt-text: #e2e8f0;
-  --mt-text-muted: #94a3b8;
-  --mt-text-faint: #64748b;
+  --mt-text: #eceae5;
+  --mt-text-muted: #a9a7a1;
+  --mt-text-faint: #8e8c86;
 
-  --mt-accent: #38bdf8;
-  --mt-accent-strong: #0ea5e9;
-  --mt-accent-contrast: #04121f;
-  --mt-success: #4ade80;
-  --mt-warning: #fbbf24;
-  --mt-danger: #f87171;
+  --mt-accent: #d4ae68;
+  --mt-accent-strong: #c9a25c;
+  --mt-accent-contrast: #0f1010;
+  --mt-success: #7dbf8e;
+  --mt-warning: #e0be7b;
+  --mt-danger: #e07a66;
 
-  --mt-canvas-bg: #0d1626;
+  --mt-canvas-bg: #1b1d1d;
+
+  --mt-ink: #eceae5;
+  --mt-steel: #0f1010;
+  --mt-steel-line: #2a2c2c;
 }
 
 :root[data-theme='light'] {
-  --mt-bg: #f1f5f9;
-  --mt-bg-elevated: #ffffff;
-  --mt-bg-sunken: #e2e8f0;
-  --mt-surface: #ffffff;
-  --mt-surface-hover: #eef2f7;
-  --mt-border: #d8e0ea;
-  --mt-border-strong: #b6c4d6;
+  --mt-bg: #e8e6e1;
+  --mt-bg-elevated: #f1efeb;
+  --mt-bg-sunken: #dad7d0;
+  --mt-surface: #faf9f7;
+  --mt-surface-hover: #ffffff;
+  --mt-border: rgb(18 18 18 / 0.16);
+  --mt-border-strong: rgb(18 18 18 / 0.32);
 
-  --mt-text: #0f172a;
-  --mt-text-muted: #475569;
-  --mt-text-faint: #64748b;
+  --mt-text: #121212;
+  --mt-text-muted: #2b2b29;
+  --mt-text-faint: #6e6c67;
 
-  --mt-accent: #0284c7;
-  --mt-accent-strong: #0369a1;
-  --mt-accent-contrast: #ffffff;
-  --mt-success: #16a34a;
-  --mt-warning: #d97706;
-  --mt-danger: #dc2626;
+  --mt-accent: #9c7a3c;
+  --mt-accent-strong: #b08a45;
+  --mt-accent-contrast: #0f1010;
+  --mt-success: #2e6b3e;
+  --mt-warning: #9c6a1c;
+  --mt-danger: #a3362a;
 
-  --mt-canvas-bg: #e6ebf2;
+  --mt-canvas-bg: #dad7d0;
+
+  --mt-ink: #121212;
+  --mt-steel: #0f1010;
+  --mt-steel-line: #2a2c2c;
 }

@@ -1,0 +1,479 @@
+/*
+ * Crystal skin — concrete · steel · brass, matching the แผนงานโครงการ dashboard.
+ * VOICE: high-end contractor — architect's monograph with the grit of a working site.
+ * Steel plates (header, toolbars, status bar) carry rust and bolts; work surfaces are
+ * cast concrete (light) or dark steel (dark). Sharp edges, hairlines, registration
+ * marks, a single brass accent. Loaded last so it only overrides, never restructures.
+ */
+:root {
+  --cr-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  --cr-rust: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .25 0 0 0 0 .09 3.2 0 0 0 -1.45'/%3E%3C/filter%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .36 0 0 0 0 .13 4 0 0 0 -2.35'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23r)' opacity='.32'/%3E%3Crect width='520' height='520' filter='url(%23s)' opacity='.22'/%3E%3C/svg%3E");
+  --cr-plate-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), inset 0 -1px 0 rgb(0 0 0 / 0.6),
+    inset 0 0 42px rgb(118 52 18 / 0.45);
+  --cr-brass: #d4ae68;
+}
+
+body {
+  background: var(--mt-bg) var(--cr-noise);
+  font-size: 14px;
+}
+
+/* ---------------------------------- type ----------------------------------- */
+
+h1,
+h2,
+h3,
+.mt-modal__header h2,
+.mt-modal__header h3 {
+  font-family: var(--mt-font-sign);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.mt-toolbar__caption,
+.mt-field__label,
+.mt-statusbar,
+.mt-table th,
+.mt-version,
+.mt-badge,
+.mt-zoom-readout {
+  font-family: var(--mt-font-mono);
+  letter-spacing: 0.08em;
+}
+
+.mt-toolbar__caption,
+.mt-table th {
+  text-transform: uppercase;
+  color: var(--mt-accent);
+  font-size: 10px;
+}
+
+/* --------------------------------- header ---------------------------------- */
+
+.mt-header {
+  background: var(--cr-rust) 0 0 / 768px 384px, var(--mt-steel);
+  color: #eceae5;
+  border-bottom: 1px solid var(--mt-steel-line);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.7), inset 0 -14px 22px rgb(118 52 18 / 0.35);
+  position: relative;
+}
+
+.mt-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cr-brass) 0 120px, transparent 120px);
+  pointer-events: none;
+}
+
+.mt-header__logo {
+  height: 44px;
+  width: 44px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #122f41;
+  padding: 1px;
+}
+
+.mt-header__brand strong {
+  font-family: var(--mt-font-disp);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.22em;
+  color: #eceae5;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.mt-header__brand strong .mt-header__name,
+.mt-header__brand strong .mt-header__name--short {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.mt-header__brand > div > span {
+  font-family: var(--mt-font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: #a9a7a1;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.mt-header__brand > div > span em {
+  font-style: normal;
+  color: var(--cr-brass);
+}
+
+.mt-header .mt-version {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--cr-brass);
+  border: 1px solid #3a3c3c;
+  background: transparent;
+  padding: 2px 6px;
+}
+
+.mt-header__file {
+  font-family: var(--mt-font-mono);
+  font-size: 11px;
+  color: #8e8c86;
+}
+
+.mt-header .mt-input {
+  background: rgb(15 16 16 / 0.6);
+  border-color: #3a3c3c;
+  color: #eceae5;
+}
+
+.mt-header .mt-btn {
+  background: transparent;
+  border-color: #3a3c3c;
+  color: #eceae5;
+}
+
+.mt-header .mt-btn:hover:not(:disabled) {
+  background: rgb(236 234 229 / 0.08);
+  border-color: #5a5c5c;
+}
+
+.mt-header .mt-btn--primary {
+  background: var(--cr-brass);
+  border-color: var(--cr-brass);
+  color: #0f1010;
+}
+
+.mt-header .mt-btn--primary:hover:not(:disabled) {
+  background: #e0be7b;
+  border-color: #e0be7b;
+}
+
+.mt-header .mt-badge {
+  background: transparent;
+  border: 1px solid currentColor;
+  color: #e0be7b;
+}
+
+/* --------------------------------- buttons --------------------------------- */
+
+.mt-btn {
+  font-family: var(--mt-font-sign);
+  font-weight: 500;
+  border-color: var(--mt-border-strong);
+  background: transparent;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.mt-btn--primary {
+  background: var(--mt-ink);
+  border-color: var(--mt-ink);
+  color: var(--mt-bg);
+}
+
+.mt-btn--primary:hover:not(:disabled) {
+  background: var(--mt-accent-strong);
+  border-color: var(--mt-accent-strong);
+  color: #0f1010;
+}
+
+:focus-visible {
+  outline-color: var(--cr-brass);
+}
+
+/* ------------------------------ tool rail / tabs --------------------------- */
+
+.mt-toolbar,
+.mt-canvas-toolbar {
+  background: var(--mt-bg-elevated) var(--cr-noise);
+}
+
+.mt-tool {
+  font-family: var(--mt-font-sign);
+  border-left: 2px solid transparent;
+}
+
+.mt-tool.is-active {
+  background: color-mix(in srgb, var(--mt-accent) 14%, transparent);
+  border-color: transparent;
+  border-left-color: var(--mt-accent-strong);
+  color: var(--mt-text);
+}
+
+.mt-panel {
+  background: var(--mt-bg-elevated) var(--cr-noise);
+}
+
+.mt-panel__tabs {
+  background: var(--mt-steel);
+  border-bottom: 1px solid var(--mt-steel-line);
+}
+
+.mt-panel__tab {
+  font-family: var(--mt-font-sign);
+  font-weight: 500;
+  color: #9e9c96;
+  border-right: 1px solid var(--mt-steel-line);
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.mt-panel__tab:hover {
+  color: #eceae5;
+}
+
+.mt-panel__tab.is-active {
+  color: #eceae5;
+  border-bottom-color: var(--cr-brass);
+  background: transparent;
+}
+
+.mt-panel__collapse {
+  color: #9e9c96;
+  border-left-color: var(--mt-steel-line);
+}
+
+/* -------------------------------- status bar ------------------------------- */
+
+.mt-statusbar {
+  background: var(--cr-rust) -120px -40px / 768px 384px, var(--mt-steel);
+  color: #a9a7a1;
+  border-top: 1px solid var(--mt-steel-line);
+  text-transform: uppercase;
+  font-size: 10px;
+  box-shadow: var(--cr-plate-shadow);
+}
+
+.mt-statusbar strong,
+.mt-statusbar b {
+  color: #eceae5;
+}
+
+/* ----------------------------- workspace / canvas -------------------------- */
+
+.mt-workspace {
+  background: var(--mt-canvas-bg) var(--cr-noise);
+}
+
+/* landing drop zone = cast-concrete wall with formwork joints and tie holes */
+.mt-dropzone--full {
+  position: relative;
+  border: 1px solid var(--mt-border-strong);
+  color: var(--mt-text-muted);
+  background:
+    radial-gradient(circle, rgb(0 0 0 / 0.28) 2.4px, rgb(255 255 255 / 0.3) 3.2px, transparent 4px)
+      80px 60px / 160px 120px,
+    linear-gradient(90deg, rgb(0 0 0 / 0.08) 1px, transparent 1px) -80px 0 / 480px 100%,
+    linear-gradient(rgb(0 0 0 / 0.08) 1px, transparent 1px) 0 -60px / 100% 360px,
+    linear-gradient(180deg, rgb(255 255 255 / 0.3), transparent 60%),
+    var(--cr-noise),
+    #dad7d0;
+  --mt-text: #121212;
+}
+
+:root[data-theme='dark'] .mt-dropzone--full,
+:root:not([data-theme]) .mt-dropzone--full {
+  background:
+    radial-gradient(circle, rgb(0 0 0 / 0.6) 2.4px, rgb(255 255 255 / 0.06) 3.2px, transparent 4px)
+      80px 60px / 160px 120px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px) -80px 0 / 480px 100%,
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 -60px / 100% 360px,
+    linear-gradient(180deg, rgb(255 255 255 / 0.04), transparent 60%),
+    var(--cr-noise),
+    #222424;
+  --mt-text: #eceae5;
+}
+
+.mt-dropzone--full::before,
+.mt-dropzone--full::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: solid var(--mt-text);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.mt-dropzone--full::before {
+  left: -1px;
+  top: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.mt-dropzone--full::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.mt-dropzone--full svg {
+  color: var(--mt-accent-strong);
+}
+
+.mt-dropzone--full h2 {
+  font-family: var(--mt-font-sign);
+  font-weight: 600;
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1.15;
+  color: var(--mt-text);
+  text-align: center;
+}
+
+.mt-dropzone--full p {
+  font-family: var(--mt-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+  max-width: 64ch;
+}
+
+/* dimension line under the title */
+.mt-dropzone--full p::before {
+  content: '';
+  display: block;
+  height: 14px;
+  margin: 0 auto 12px;
+  width: min(420px, 70%);
+  background:
+    linear-gradient(var(--mt-text), var(--mt-text)) 0 50% / 100% 1px no-repeat,
+    linear-gradient(var(--mt-text), var(--mt-text)) 0 0 / 1px 100% no-repeat,
+    linear-gradient(var(--mt-text), var(--mt-text)) 100% 0 / 1px 100% no-repeat;
+  opacity: 0.45;
+}
+
+.mt-dropzone__hints {
+  margin-top: var(--mt-space-3);
+  border: 1px solid var(--mt-border);
+  background: color-mix(in srgb, var(--mt-bg-elevated) 70%, transparent);
+  padding: var(--mt-space-3) var(--mt-space-4);
+  max-width: 560px;
+}
+
+.mt-dropzone__hints li {
+  padding-left: 14px;
+  position: relative;
+}
+
+.mt-dropzone__hints li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  background: var(--mt-accent-strong);
+}
+
+.mt-dropzone--full.is-dragging {
+  border-color: var(--mt-accent-strong);
+  box-shadow: inset 0 0 0 2px var(--mt-accent-strong);
+}
+
+/* ------------------------------ cards & modals ----------------------------- */
+
+.mt-modal {
+  background: var(--mt-bg-elevated) var(--cr-noise);
+  position: relative;
+}
+
+.mt-modal::before,
+.mt-modal::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: solid var(--mt-text);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.mt-modal::before {
+  left: -1px;
+  top: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.mt-modal::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.mt-modal__header {
+  border-bottom: 1px solid var(--mt-border);
+}
+
+.mt-modal-backdrop {
+  background: rgb(15 16 16 / 0.72);
+}
+
+.mt-callout,
+.mt-hint-box {
+  border-left: 2px solid var(--mt-accent-strong);
+}
+
+.mt-readout__primary,
+.mt-takeoff__total,
+.mt-cost__summary-total,
+.mt-preview__total {
+  font-family: var(--mt-font-disp);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-input,
+.mt-select {
+  background: var(--mt-surface);
+}
+
+.mt-toast {
+  background: var(--mt-steel);
+  color: #eceae5;
+  border: 1px solid var(--mt-steel-line);
+  border-left: 3px solid var(--cr-brass);
+  box-shadow: var(--cr-plate-shadow), var(--mt-shadow-md);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 0;
+}
+
+@media (max-width: 860px) {
+  .mt-header__brand strong {
+    font-size: 18px;
+    letter-spacing: 0.12em;
+  }
+
+  .mt-header__logo {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media print {
+  .mt-header,
+  .mt-statusbar,
+  .mt-modal {
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .mt-modal::before,
+  .mt-modal::after,
+  .mt-header::after {
+    display: none;
+  }
+}
+
+.mt-dropzone__hints li {
+  text-align: left;
+}
